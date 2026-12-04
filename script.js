@@ -118,6 +118,16 @@ function simulateWorld() {
         <label>Infrastructure: <span id="infra-value">50</span></label>
         <input type="range" id="infra" min="0" max="100" value="50" oninput="updateSimulation()">
       </div>
+<div class="experiment-panel">
+  <h3>🌍 What if the world changed?</h3>
+  <p>Choose a scenario and observe what happens.</p>
+
+  <div class="experiment-buttons">
+    <button onclick="setScenario('drought')">🌵 Drought</button>
+    <button onclick="setScenario('urbanisation')">🏙️ Rapid Urbanisation</button>
+    <button onclick="setScenario('green')">🌳 Green Revolution</button>
+  </div>
+</div>
 
       <div class="observer-card">
         <div class="observer-avatar">🌍</div>

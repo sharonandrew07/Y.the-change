@@ -1,0 +1,182 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b12;
+  color: #f4f5f8;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -3px;
+}
+
+.logo span {
+  color: #65a5ff;
+}
+
+.header-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #858c9c;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 7% 45px;
+}
+
+.intro {
+  max-width: 720px;
+  margin-bottom: 85px;
+}
+
+.eyebrow,
+.choose-label {
+  color: #65a5ff;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+
+h1 span {
+  color: #65a5ff;
+}
+
+.description {
+  color: #9299a9;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.choose-label {
+  color: #9299a9;
+  margin-bottom: 20px;
+}
+
+.worlds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.world-card {
+  position: relative;
+  min-height: 230px;
+  padding: 30px;
+  text-align: left;
+  color: white;
+  background: #111722;
+  border: 1px solid #252e3e;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.world-card:hover {
+  background: #172235;
+  border-color: #65a5ff;
+  transform: translateY(-5px);
+}
+
+.world-number {
+  display: block;
+  color: #65a5ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 45px;
+}
+
+.world-name {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.world-desc {
+  color: #9299a9;
+  font-size: 13px;
+}
+
+.world-arrow {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  font-size: 24px;
+  color: #65a5ff;
+}
+
+.bottom-line {
+  margin-top: 80px;
+  text-align: center;
+  color: #626b7b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  header {
+    height: 70px;
+    padding: 0 6%;
+  }
+
+  main {
+    padding: 75px 6% 35px;
+  }
+
+  .intro {
+    margin-bottom: 60px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .worlds {
+    grid-template-columns: 1fr;
+  }
+
+  .world-card {
+    min-height: 195px;
+  }
+
+  .world-number {
+    margin-bottom: 30px;
+  }
+
+  .bottom-line {
+    margin-top: 55px;
+  }
+}

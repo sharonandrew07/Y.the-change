@@ -309,8 +309,13 @@ function setScenario(scenario) {
   if (!selected) return;
 
   Object.keys(selected).forEach(factor => {
-    document.getElementById(factor).value = selected[factor];
-  });
+  const slider = document.getElementById(factor);
+
+  slider.value = selected[factor];
+
+  slider.dispatchEvent(new Event("input", { bubbles: true }));
+  slider.dispatchEvent(new Event("change", { bubbles: true }));
+});
 
   updateSimulation();
 

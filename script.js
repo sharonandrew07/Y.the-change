@@ -261,3 +261,53 @@ function explainWorld() {
   panel.innerHTML = explanation;
   panel.style.display = "block";
 }
+function setScenario(scenario) {
+  const scenarios = {
+    drought: {
+      population: 65,
+      water: 35,
+      energy: 60,
+      rain: 10,
+      pollution: 45,
+      green: 30,
+      infra: 50
+    },
+
+    urbanisation: {
+      population: 90,
+      water: 55,
+      energy: 50,
+      rain: 40,
+      pollution: 70,
+      green: 25,
+      infra: 35
+    },
+
+    green: {
+      population: 55,
+      water: 65,
+      energy: 65,
+      rain: 65,
+      pollution: 15,
+      green: 90,
+      infra: 75
+    }
+  };
+
+  const selected = scenarios[scenario];
+
+  if (!selected) return;
+
+  Object.keys(selected).forEach(factor => {
+    document.getElementById(factor).value = selected[factor];
+  });
+
+  updateSimulation();
+
+  document.getElementById("observer-speech").textContent =
+    scenario === "drought"
+      ? "I've triggered a drought. Rainfall has fallen. Watch how water availability struggles to meet demand."
+      : scenario === "urbanisation"
+      ? "The city is growing rapidly. Population is rising faster than infrastructure. Can the system keep up?"
+      : "I've changed the world towards a greener future. Pollution is down and green cover is up. Let's see the results.";
+}

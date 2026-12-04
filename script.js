@@ -181,3 +181,30 @@ function updateSimulation() {
   document.getElementById("world-result").textContent = result;
   document.getElementById("world-question").textContent = question;
 }
+
+function explainWorld() {
+  const population = Number(document.getElementById("population").value);
+  const water = Number(document.getElementById("water").value);
+  const energy = Number(document.getElementById("energy").value);
+
+  const waterDemand = population * 0.7;
+  const energyDemand = population * 0.6;
+
+  let explanation = "<h2>Let's follow the cause.</h2>";
+
+  explanation += `<p>Population is ${population}. Estimated water demand is ${waterDemand.toFixed(1)} units and energy demand is ${energyDemand.toFixed(1)} units.</p>`;
+
+  explanation += water < waterDemand
+    ? "<p>Water supply is below demand. This creates a shortage in our model.</p>"
+    : "<p>Water supply currently meets estimated demand.</p>";
+
+  explanation += energy < energyDemand
+    ? "<p>Energy supply is below demand. This creates an energy shortage in our model.</p>"
+    : "<p>Energy supply currently meets estimated demand.</p>";
+
+  explanation += "<h3>Go one question deeper.</h3><p>Could better infrastructure change the outcome, even if population stays the same?</p>";
+
+  const panel = document.getElementById("world-explanation");
+  panel.innerHTML = explanation;
+  panel.style.display = "block";
+}

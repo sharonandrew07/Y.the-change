@@ -152,6 +152,7 @@ function simulateWorld() {
   `;
 
   updateSimulation();
+  explainWorld();
 }
 
 function updateSimulation() {

@@ -306,7 +306,6 @@ function setScenario(scenario) {
   };
 
   const selected = scenarios[scenario];
-
   if (!selected) return;
 
   Object.keys(selected).forEach(factor => {
@@ -314,6 +313,11 @@ function setScenario(scenario) {
   });
 
   updateSimulation();
+
+  const panel = document.getElementById("world-explanation");
+  panel.style.display = "block";
+
+  explainWorld();
 
   document.getElementById("observer-speech").textContent =
     scenario === "drought"

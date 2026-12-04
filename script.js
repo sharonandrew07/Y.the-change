@@ -120,6 +120,11 @@ function simulateWorld() {
         <h2 id="world-status">Your world is developing.</h2>
         <p class="description" id="world-result"></p>
         <p id="world-question"></p>
+<button class="back-button" onclick="explainWorld()">
+  WHY DID THIS HAPPEN? →
+</button>
+
+<div id="world-explanation" class="world-card" style="display:none; margin-top:20px;"></div>
       </div>
 
       <button class="back-button" onclick="location.reload()">

@@ -41,6 +41,7 @@ function exploreQuestion() {
 }
 
 
+
 function simulateWorld() {
   const main = document.querySelector("main");
 
@@ -50,7 +51,7 @@ function simulateWorld() {
       <h1>Build a <span>living world.</span></h1>
       <p class="description">
         Change the conditions. Observe the consequences.
-        Every change creates another question.
+        Your world is always changing.
       </p>
     </section>
 
@@ -58,7 +59,7 @@ function simulateWorld() {
       <p class="choose-label">YOUR EXPERIMENT</p>
 
       <div class="simulation-scene">
-        <div class="scene-sky">
+        <div class="scene-sky" id="scene-sky">
           <div class="scene-sun"></div>
           <div class="scene-buildings">
             <div class="building building-one">
@@ -66,7 +67,7 @@ function simulateWorld() {
             </div>
             <div class="building building-two">
               <span></span><span></span><span></span>
-          </div>
+            </div>
             <div class="building building-three">
               <span></span><span></span><span></span>
             </div>
@@ -82,6 +83,7 @@ function simulateWorld() {
             </div>
             <span id="water-scene-value">50%</span>
           </div>
+
           <div>
             <p>ENERGY SUPPLY</p>
             <div class="energy-bar">
@@ -93,26 +95,37 @@ function simulateWorld() {
       </div>
 
       <div class="world-card simulation-controls">
-        <label>
-          Population: <span id="population-value">50</span>
-        </label>
-        <input type="range" id="population"
-          min="10" max="100" value="50"
-          oninput="updateSimulation()">
+        <h2>World controls</h2>
 
-        <label>
-          Water availability: <span id="water-value">50</span>
-        </label>
-        <input type="range" id="water"
-          min="0" max="100" value="50"
-          oninput="updateSimulation()">
+        <label>Population: <span id="population-value">50</span></label>
+        <input type="range" id="population" min="10" max="100" value="50" oninput="updateSimulation()">
 
-        <label>
-          Energy availability: <span id="energy-value">50</span>
-        </label>
-        <input type="range" id="energy"
-          min="0" max="100" value="50"
-          oninput="updateSimulation()">
+        <label>Water supply: <span id="water-value">50</span></label>
+        <input type="range" id="water" min="0" max="100" value="50" oninput="updateSimulation()">
+
+        <label>Energy supply: <span id="energy-value">50</span></label>
+        <input type="range" id="energy" min="0" max="100" value="50" oninput="updateSimulation()">
+
+        <label>Rainfall: <span id="rain-value">50</span></label>
+        <input type="range" id="rain" min="0" max="100" value="50" oninput="updateSimulation()">
+
+        <label>Pollution: <span id="pollution-value">20</span></label>
+        <input type="range" id="pollution" min="0" max="100" value="20" oninput="updateSimulation()">
+
+        <label>Green cover: <span id="green-value">50</span></label>
+        <input type="range" id="green" min="0" max="100" value="50" oninput="updateSimulation()">
+
+        <label>Infrastructure: <span id="infra-value">50</span></label>
+        <input type="range" id="infra" min="0" max="100" value="50" oninput="updateSimulation()">
+      </div>
+
+      <div class="observer-card">
+        <div class="observer-avatar">🌍</div>
+        <div class="observer-content">
+          <p class="observer-label">Y / WORLD OBSERVER</p>
+          <h2 id="observer-status">Observing your world...</h2>
+          <p id="observer-speech">Let's see what happens when you change the conditions.</p>
+        </div>
       </div>
 
       <div class="world-card simulation-result">
@@ -120,16 +133,11 @@ function simulateWorld() {
         <h2 id="world-status">Your world is developing.</h2>
         <p class="description" id="world-result"></p>
         <p id="world-question"></p>
-<button class="back-button" onclick="explainWorld()">
-  WHY DID THIS HAPPEN? →
-</button>
-
-<div id="world-explanation" class="world-card" style="display:none; margin-top:20px;"></div>
+        <button class="back-button" onclick="explainWorld()">WHY DID THIS HAPPEN? →</button>
+        <div id="world-explanation" style="display:none; margin-top:20px;"></div>
       </div>
 
-      <button class="back-button" onclick="location.reload()">
-        ← Back to the beginning
-      </button>
+      <button class="back-button" onclick="location.reload()">← Back to the beginning</button>
     </section>
   `;
 
@@ -140,74 +148,114 @@ function updateSimulation() {
   const population = Number(document.getElementById("population").value);
   const water = Number(document.getElementById("water").value);
   const energy = Number(document.getElementById("energy").value);
+  const rain = Number(document.getElementById("rain").value);
+  const pollution = Number(document.getElementById("pollution").value);
+  const green = Number(document.getElementById("green").value);
+  const infra = Number(document.getElementById("infra").value);
 
   document.getElementById("population-value").textContent = population;
   document.getElementById("water-value").textContent = water;
   document.getElementById("energy-value").textContent = energy;
+  document.getElementById("rain-value").textContent = rain;
+  document.getElementById("pollution-value").textContent = pollution;
+  document.getElementById("green-value").textContent = green;
+  document.getElementById("infra-value").textContent = infra;
 
-  document.getElementById("water-fill").style.height = water + "%";
-  document.getElementById("energy-fill").style.width = energy + "%";
-
-  document.getElementById("water-scene-value").textContent = water + "%";
-  document.getElementById("energy-scene-value").textContent = energy + "%";
-
-  const buildings = document.querySelectorAll(".building");
-
-  buildings.forEach((building, index) => {
-    building.classList.toggle("building-dark", energy < 35 + index * 10);
-  });
+  const waterEffect = Math.max(0, water + rain * 0.4 + green * 0.2 - pollution * 0.3);
+  const energyEffect = energy * (0.5 + infra / 200);
 
   const waterDemand = population * 0.7;
   const energyDemand = population * 0.6;
 
-  let status = "Your world is developing.";
-  let result = "Available resources currently meet the estimated demands of your population.";
-  let question = "WHY does your world need these resources?";
+  const waterHealth = Math.min(100, waterEffect);
+  const energyHealth = Math.min(100, energyEffect);
 
-  if (water < waterDemand && energy < energyDemand) {
+  document.getElementById("water-fill").style.height = waterHealth + "%";
+  document.getElementById("energy-fill").style.width = energyHealth + "%";
+  document.getElementById("water-scene-value").textContent = Math.round(waterHealth) + "%";
+  document.getElementById("energy-scene-value").textContent = Math.round(energyHealth) + "%";
+
+  const buildings = document.querySelectorAll(".building");
+  buildings.forEach((building, index) => {
+    building.classList.toggle("building-dark", energyHealth < 35 + index * 10);
+  });
+
+  let status = "Your world is developing.";
+  let result = "Your current resources appear sufficient under this simplified model.";
+  let question = "What happens if your population grows further?";
+  let observer = "Your world looks stable for now. But every system has limits.";
+
+  if (waterHealth < waterDemand && energyHealth < energyDemand) {
     status = "A resource crisis.";
-    result = "Water and energy supplies are both below estimated demand.";
-    question = "What happens when two essential resources become scarce?";
-  } else if (water < waterDemand) {
+    result = "Your world is struggling to meet both water and energy demand.";
+    question = "Can a world recover when two essential resources become scarce?";
+    observer = "I'm seeing trouble. Water and energy are both falling short of demand.";
+  } else if (waterHealth < waterDemand) {
     status = "Water shortage.";
-    result = "Water availability is below the estimated demand of your population.";
-    question = "Where does your world's water come from?";
-  } else if (energy < energyDemand) {
+    result = "Estimated water demand is greater than the model's usable water supply.";
+    question = "Could rainfall, green cover or infrastructure change the outcome?";
+    observer = "The water system is under pressure. Population needs more water than this world can supply.";
+  } else if (energyHealth < energyDemand) {
     status = "Energy shortage.";
-    result = "Energy availability is below the estimated demand of your population.";
-    question = "How could your world generate more energy?";
-  } else if (population > 80) {
-    status = "A growing world.";
-    result = "Your current resources meet estimated demand, but population is high.";
-    question = "Can your resources sustain further growth?";
+    result = "Estimated energy demand is greater than the available energy.";
+    question = "Could better infrastructure improve energy distribution?";
+    observer = "Energy is becoming a problem. The population needs more than the system can deliver.";
+  } else if (pollution > 70) {
+    status = "A polluted world.";
+    result = "Resource levels meet demand, but pollution is high.";
+    question = "Can a world thrive if its environment keeps deteriorating?";
+    observer = "Resources are available, but pollution is rising. A world can look prosperous and still be unhealthy.";
+  } else if (green > 70 && pollution < 30) {
+    status = "A greener world.";
+    result = "High green cover and relatively low pollution improve the environmental indicators in this model.";
+    question = "What would happen if the population doubled?";
+    observer = "This world is looking greener and cleaner. Let's see if it can maintain that balance as it grows.";
   }
 
   document.getElementById("world-status").textContent = status;
   document.getElementById("world-result").textContent = result;
   document.getElementById("world-question").textContent = question;
+  document.getElementById("observer-status").textContent = status;
+  document.getElementById("observer-speech").textContent = observer;
+
+  document.getElementById("scene-sky").style.background =
+    pollution > 70
+      ? "linear-gradient(#343744, #55505a)"
+      : green > 70
+      ? "linear-gradient(#102a35, #36715b)"
+      : "linear-gradient(#101d35, #263e5c)";
 }
 
 function explainWorld() {
   const population = Number(document.getElementById("population").value);
   const water = Number(document.getElementById("water").value);
   const energy = Number(document.getElementById("energy").value);
+  const rain = Number(document.getElementById("rain").value);
+  const pollution = Number(document.getElementById("pollution").value);
+  const green = Number(document.getElementById("green").value);
+  const infra = Number(document.getElementById("infra").value);
+
+  const usableWater = Math.max(0, water + rain * 0.4 + green * 0.2 - pollution * 0.3);
+  const usableEnergy = energy * (0.5 + infra / 200);
 
   const waterDemand = population * 0.7;
   const energyDemand = population * 0.6;
 
-  let explanation = "<h2>Let's follow the cause.</h2>";
+  let explanation = "<h2>Let's follow the causes.</h2>";
 
-  explanation += `<p>Population is ${population}. Estimated water demand is ${waterDemand.toFixed(1)} units and energy demand is ${energyDemand.toFixed(1)} units.</p>`;
+  explanation += `<p>Population: ${population}. Estimated water demand: ${waterDemand.toFixed(1)}. Energy demand: ${energyDemand.toFixed(1)}.</p>`;
+  explanation += `<p>Rainfall adds to the water indicator. Green cover also contributes. Pollution reduces it.</p>`;
+  explanation += `<p>Model water availability: ${usableWater.toFixed(1)}. Model energy availability: ${usableEnergy.toFixed(1)}.</p>`;
 
-  explanation += water < waterDemand
-    ? "<p>Water supply is below demand. This creates a shortage in our model.</p>"
-    : "<p>Water supply currently meets estimated demand.</p>";
+  explanation += usableWater < waterDemand
+    ? "<p>Water availability is below estimated demand. This creates a shortage.</p>"
+    : "<p>Water availability meets estimated demand.</p>";
 
-  explanation += energy < energyDemand
-    ? "<p>Energy supply is below demand. This creates an energy shortage in our model.</p>"
-    : "<p>Energy supply currently meets estimated demand.</p>";
+  explanation += usableEnergy < energyDemand
+    ? "<p>Energy availability is below estimated demand. This creates an energy shortage.</p>"
+    : "<p>Energy availability meets estimated demand.</p>";
 
-  explanation += "<h3>Go one question deeper.</h3><p>Could better infrastructure change the outcome, even if population stays the same?</p>";
+  explanation += "<h3>Try changing one factor.</h3><p>Can you improve the result without reducing the population?</p>";
 
   const panel = document.getElementById("world-explanation");
   panel.innerHTML = explanation;

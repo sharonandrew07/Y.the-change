@@ -448,3 +448,42 @@ h1 span {
     font-size: 25px;
   }
 }
+.experiment-panel {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(25, 40, 65, 0.75);
+  border: 1px solid #29476b;
+  border-radius: 14px;
+}
+
+.experiment-panel h3 {
+  color: #75c9ff;
+  margin-bottom: 10px;
+}
+
+.experiment-panel p {
+  color: #aabbd0;
+  margin-bottom: 15px;
+}
+
+.experiment-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.experiment-buttons button {
+  padding: 12px 18px;
+  background: #142b45;
+  color: #8ed5ff;
+  border: 1px solid #3674a5;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.experiment-buttons button:hover {
+  background: #2676a8;
+  color: white;
+  transform: translateY(-2px);
+}
